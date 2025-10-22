@@ -1,0 +1,124 @@
+    <!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>77.uz</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @media (max-width: 900px){
+            .languageTxt{
+                display: none !important;
+            }
+            .languageTxtNone{
+                display: block !important;
+            }
+            .phoneNumber{
+                display: none !important;
+            }
+            .heartSave{
+                display: none !important;
+            }
+            .btn{
+                color: transparent;
+                font-size: 0;
+                width: 40px !important;
+            }
+            .btnImg{
+                margin-left: -8px !important;
+                z-index: 10;
+                position: absolute;
+                width: 23px !important;
+            }
+            .headImg{
+                max-width: 170px;
+                max-height: 90px;
+                margin-top: -10px !important;
+                border-top-left-radius: 20px;
+                border-top-right-radius: 20px;
+                margin-left: 30px;
+            }
+            .heartImg{
+                background-color: #EAEDF0;
+                padding: 10px;
+                border-radius: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class=" max-w-[1300px] px-4 mx-auto flex items-center justify-between mt-[25px]">
+        <div class="flex items-center gap-6">
+            <div id="language" class="flex items-center cursor-pointer gap-1">
+                <img src="./img/ru.svg" alt="languageRu">
+                <p class="font-[500] languageTxt text-[16px]">Русский</p>
+                <p class="font-[500] languageTxtNone text-[16px] hidden">РУ</p>
+                <img id="languageLine" src="./img/lineDown.svg" alt="lineDown">
+                <img id="languageUp" src="./img/lineUp.svg" alt="lineUp" style="display: none">
+            </div>
+            <div id="dropdown" class="w-[150px] absolute px-2 py-2 ml-2 mt-[150px] h-[80px] bg-[#FFFFFF] border border-[#EAEDF0] rounded-[8px]" style="display: none">
+                <div class="flex items-center cursor-pointer gap-2 ml-2 mb-2">
+                    <img src="./img/ru.svg" alt="ru">
+                    <p class="font-[500] text-[16px]">Русский</p>
+                </div>
+                <div class="w-[99px] ml-[50px] h-[1px] bg-[#EAEDF0]"></div>
+                <div class="flex items-center cursor-pointer gap-2 ml-2 mt-1">
+                    <img src="./img/uz.svg" alt="uz">
+                    <p class="font-[500] text-[16px]">O'zbekcha</p>
+                </div>
+            </div>
+            <div class="flex items-end gap-1 phoneNumber">
+                <img src="./img/phone.svg" alt="phoneNumber">
+                <p class="font-[500] text-[16px]">+998 88 500 50 00</p>
+            </div>
+        </div>
+        <img class="border border-[#EAEDF0] bg-white cursor-pointer py-4 mt-[-27px] px-4 headImg rounded-b-[20px]" src="./img/77_uz.png" alt="77.uz">
+        <div class="flex items-center gap-3">
+            <div class="flex items-center gap-2 cursor-pointer">
+                <img class="heartImg" src="./img/heart.svg" alt="heart">
+                <p class="font-[500] text-[16px] heartSave ">Избранные</p>
+            </div>
+            <div class="w-[1px] h-[30px] bg-[#F0F3F7]"></div>
+            <button class="bg-[#EAEDF0] btn px-6 rounded-[8px] py-[10px] font-[500] text-[16px] flex items-center">Войти <img class="ml-2 btnImg" src="./img/exit.svg" alt="exit"></button>
+        </div>
+    </div>
+</header>
+<main>
+    <section>
+        <div class="bg-[#EAEDF0] w-full mt-[25px] h-[80px] ">
+            <div class="mx-auto w-full max-w-[480px] pt-[50px] relative px-3">
+                <img class="mt-[13px] ml-3 absolute" src="./img/search.svg" alt="search">
+                <input class="border border-[#EAEDF0] w-full outline-none pl-10 rounded-[5px] h-[50px]" type="text" name="input" id="input" placeholder="Что вы ищите?">
+                <button class="bg-[black] text-white py-1  absolute ml-[-85px] mt-[9px] px-4 rounded-[5px]">Поиск</button>
+            </div>
+        </div>
+    </section>
+    <section>
+        <div class="max-w-[1300px] px-4 mx-auto">
+            <div class="text-center mt-12 mb-[50px]">
+                <h2 class="font-[700] text-[32px]">Категории</h2>
+                <p class="font-[400] text-[15px] text-[#8E9297]">Вы можете найти все категории, которые вам нужны от покупателя</p>
+            </div>
+            <div class="grid grid-cols-3 gap-6" id="showData"></div>
+        </div>
+    </section>
+    <section class="bg-[#EAEDF0] mt-10">
+        <div class="max-w-[1300px] px-4 mx-auto">
+            <div class="text-center pt-[80px] mb-[50px]">
+                <h2 class="font-[700] text-[32px]">Объявления</h2>
+                <p class="font-[400] text-[15px] text-[#8E9297]">Вы можете найти все категории, которые вам нужны от покупателя</p>
+            </div>
+            <div class="grid grid-cols-4 gap-3 mb-10" id="showProducts"></div>
+            <div id="btnShowProducts" class="flex items-center cursor-pointer max-w-[230px] mx-auto gap-2 px-[20px] py-[10px] rounded-[100px] bg-[#EAEDF0] border border-[#D6D6D680]">
+                <button class="font-[500] ml-[10px] text-[16px] text-[#16191D]">Загрузить больше</button>
+                <img src="./img/buttonLine.svg" alt="ad">
+            </div>
+        </div>
+    </section>
+</main>
+<script type="module" src="main.js"></script>
+</body>
+</html>
